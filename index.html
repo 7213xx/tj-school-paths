@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>京津入学路径对比决策表 · 2030 年 9 月入学</title>
+<link rel="icon" type="image/jpeg" href="./avatar.jpg">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('tj-school-theme');
+      var d = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = t || (d ? 'dark' : 'light');
+    } catch (e) { document.documentElement.dataset.theme = 'light'; }
+  })();
+</script>
+<style>
+  :root {
+    --bg: #F6F6F3; --surface: #FFFFFF; --surface-2: #EDECE8;
+    --line: #E4E3DE; --line-strong: #CFCEC8;
+    --text-1: #1A1A19; --text-2: #53524D; --text-3: #696863;
+    --accent: #1E5E48; --accent-ink: #FFFFFF; --accent-soft: #E2EDE8;
+    --good: #2B6A3C; --good-soft: #E4EFE6;
+    --warn: #8A5300; --warn-soft: #F5EAD8;
+    --bad: #AE2A1E; --bad-soft: #F6E2DF;
+    --bar: #E6E5E0; --bar-ink: #8E8D87;
+    --hi: inset 0 0 0 rgba(0,0,0,0);
+    --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    --ease: cubic-bezier(0.165, 0.84, 0.44, 1);
+    --r: 8px;
+  }
+  [data-theme="dark"] {
+    --bg: #111110; --surface: #1A1A19; --surface-2: #232321;
+    --line: #2A2A28; --line-strong: #3A3A37;
+    --text-1: #EDEDE9; --text-2: #B3B2AC; --text-3: #9C9B95;
+    --accent: #7CC4A6; --accent-ink: #0F1A15; --accent-soft: rgba(124,196,166,0.14);
+    --good: #86C997; --good-soft: rgba(134,201,151,0.14);
+    --warn: #E3AE57; --warn-soft: rgba(227,174,87,0.14);
+    --bad: #F0907F; --bad-soft: rgba(240,144,127,0.14);
+    --bar: #2C2C2A; --bar-ink: #77766F;
+    --hi: inset 0 1px 0 rgba(255,255,255,0.06);
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text-1);
+    font-family: var(--sans); font-size: 15px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased; overflow-x: clip;
+  }
+  button, select, input { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+  .num { font-variant-numeric: tabular-nums; }
+  .nw { display: inline-block; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- 顶栏与首屏 ---------- */
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .doc-id { font-size: 13px; color: var(--text-2); }
+  .ghost {
+    min-height: 44px; min-width: 44px; padding: 0 14px;
+    border: 1px solid var(--line); border-radius: var(--r); background: var(--surface);
+    cursor: pointer; font-size: 13px; color: var(--text-2); white-space: nowrap;
+    box-shadow: var(--hi);
+    transition: border-color .14s var(--ease), color .14s var(--ease);
+  }
+  .ghost:hover { border-color: var(--line-strong); color: var(--text-1); }
+  .ghost[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
+  .ghost .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-left: 6px; vertical-align: middle; }
+
+  .hero { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 56px; align-items: end; padding: 52px 0 36px; }
+  .hero-title-row { display: flex; align-items: center; gap: 18px; margin: 0 0 20px; }
+  .kid-avatar {
+    width: 72px; height: 72px; border-radius: 50%; object-fit: cover; flex-shrink: 0;
+    border: 2px solid var(--surface);
+    box-shadow: 0 0 0 1px var(--line-strong), 0 4px 12px rgba(0,0,0,0.08);
+  }
+  h1 { font-size: clamp(28px, 4vw, 42px); line-height: 1.2; letter-spacing: -0.02em; margin: 0; font-weight: 700; }
+  .facts-line { display: flex; flex-wrap: wrap; gap: 6px 24px; margin: 0; font-size: 13px; }
+  .facts-line div { display: flex; gap: 8px; }
+  .facts-line dt { color: var(--text-3); white-space: nowrap; flex-shrink: 0; }
+  .facts-line dd { margin: 0; color: var(--text-1); }
+  .deadline { border-left: 2px solid var(--bad); padding: 4px 0 4px 20px; }
+  .deadline .k { font-size: 13px; color: var(--text-2); }
+  .deadline .big { font-size: 48px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; margin: 4px 0 6px; }
+  .deadline .big small { font-size: 16px; font-weight: 600; margin-left: 6px; color: var(--text-2); letter-spacing: 0; }
+  .deadline .s { font-size: 13px; color: var(--text-2); max-width: 360px; }
+  .deadline .s + .s { margin-top: 6px; color: var(--text-1); }
+
+  section { padding: 36px 0; }
+  .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 8px 24px; flex-wrap: wrap; margin-bottom: 20px; }
+  .kicker { font-size: 12px; color: var(--text-3); letter-spacing: 0.04em; margin-bottom: 6px; }
+  h2 { font-size: 22px; line-height: 1.3; margin: 0; letter-spacing: -0.01em; }
+  .sec-note { font-size: 13px; color: var(--text-2); }
+  .sec-note b { color: var(--accent); font-weight: 600; }
+
+  /* ---------- 京户时间轴 ---------- */
+  .timeline { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line); }
+  .tl-item { padding: 20px 22px 20px 0; display: flex; flex-direction: column; gap: 6px; }
+  .tl-item + .tl-item { padding-left: 22px; border-left: 1px solid var(--line); }
+  .tl-date { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
+  .tl-stage { font-size: 13px; font-weight: 600; color: var(--text-1); }
+  .tl-badge { display: inline-block; align-self: flex-start; font-size: 11px; font-weight: 600; padding: 1px 8px; border-radius: 999px; margin: 2px 0; }
+  .tl-badge.ok { color: var(--good); background: var(--good-soft); }
+  .tl-badge.warn { color: var(--warn); background: var(--warn-soft); }
+  .tl-badge.crit { color: var(--bad); background: var(--bad-soft); }
+  .tl-desc { font-size: 13px; color: var(--text-2); line-height: 1.55; margin: 0; }
+  .tl-alert { margin: 14px 0 0; font-size: 13px; color: var(--text-2); border-left: 2px solid var(--bad); padding: 2px 0 2px 14px; }
+  .tl-alert b { color: var(--text-1); }
+
+  /* ---------- 四条核心路径 (2x2) ---------- */
+  .paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line); }
+  .path { padding: 24px 28px 20px 0; display: flex; flex-direction: column; gap: 10px; }
+  .path:nth-child(even) { padding-left: 28px; padding-right: 0; border-left: 1px solid var(--line); }
+  .path:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .path .idx { font-size: 12px; color: var(--text-3); display: flex; justify-content: space-between; align-items: center; }
+  .path .cond { font-size: 14px; color: var(--text-2); margin-top: -4px; }
+  .path h3 { font-size: 19px; margin: 0; line-height: 1.35; }
+  .path .fig { display: flex; align-items: baseline; gap: 8px; }
+  .path .fig b { font-size: 28px; letter-spacing: -0.02em; line-height: 1; }
+  .path .fig span { font-size: 13px; color: var(--text-2); }
+  .path ul { margin: 0; padding: 0; list-style: none; font-size: 13px; color: var(--text-2); display: grid; gap: 4px; }
+  .path li { padding-left: 14px; position: relative; }
+  .path li::before { content: ""; position: absolute; left: 0; top: 0.8em; width: 6px; height: 1px; background: var(--text-3); }
+  .path .go { margin-top: auto; align-self: flex-start; min-height: 44px; padding: 0; border: 0; background: none; color: var(--accent); font-size: 13px; font-weight: 600; cursor: pointer; }
+  .path .go:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .combo { font-size: 13px; color: var(--text-2); margin: 14px 0 0; }
+  .combo b { color: var(--text-1); font-weight: 600; }
+
+  /* ---------- 工具栏 ---------- */
+  .toolbar { position: sticky; top: 0; z-index: 10; background: var(--bg); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .seg { display: inline-flex; padding: 3px; background: var(--surface-2); border-radius: 10px; gap: 2px; flex-wrap: wrap; }
+  .seg button { min-height: 44px; padding: 0 13px; border: 0; border-radius: 8px; background: transparent; color: var(--text-2); font-size: 13px; cursor: pointer; white-space: nowrap; }
+  .seg button:hover { color: var(--text-1); }
+  .seg button[aria-pressed="true"] { background: var(--surface); color: var(--text-1); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.06), var(--hi); }
+  .ctl { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-2); }
+  .sel-wrap {
+    position: relative; display: inline-flex; align-items: center;
+    height: 44px; padding: 0 32px 0 12px; border: 1px solid var(--line); border-radius: var(--r);
+    background: var(--surface); font-size: 13px; color: var(--text-1); box-shadow: var(--hi);
+    transition: border-color .14s var(--ease);
+  }
+  .sel-wrap:hover { border-color: var(--line-strong); }
+  .sel-wrap:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .sel-wrap::after { content: ""; position: absolute; right: 12px; width: 6px; height: 6px; border-right: 1.5px solid var(--text-3); border-bottom: 1.5px solid var(--text-3); transform: rotate(45deg) translateY(-2px); pointer-events: none; }
+  select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; border: 0; }
+  .tb-right { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+
+  .collapse { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .24s var(--ease); }
+  .collapse.open { grid-template-rows: 1fr; }
+  .collapse > div { overflow: hidden; min-height: 0; }
+
+  .weights { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) auto; gap: 16px 28px; align-items: end; padding: 20px 0 16px; }
+  .w label { display: flex; justify-content: space-between; font-size: 13px; color: var(--text-2); }
+  .w label b { color: var(--text-1); font-weight: 600; }
+  input[type="range"] { width: 100%; height: 32px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+  .w-tip { grid-column: 1 / -1; font-size: 12px; color: var(--text-3); margin: 0; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+
+  /* ---------- 列表视图 ---------- */
+  .row { border-bottom: 1px solid var(--line); }
+  .row-main {
+    width: 100%; display: grid;
+    grid-template-columns: 44px minmax(0, 1.55fr) 72px minmax(0, 1.85fr) 110px 72px 132px 20px;
+    gap: 16px; align-items: center; padding: 16px 0;
+    background: none; border: 0; text-align: left; cursor: pointer;
+  }
+  .row-main:hover .nm { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-strong); }
+  .rank { font-size: 13px; color: var(--text-3); display: flex; flex-direction: column; line-height: 1.35; }
+  .delta { font-size: 11px; font-weight: 600; }
+  .delta.up { color: var(--good); }
+  .delta.down { color: var(--bad); }
+  .nm { font-size: 16px; font-weight: 600; line-height: 1.35; display: block; }
+  .meta { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-2); margin-top: 4px; flex-wrap: wrap; }
+  .kind { font-size: 11px; padding: 0 6px; border-radius: 4px; line-height: 18px; border: 1px solid var(--line-strong); color: var(--text-2); white-space: nowrap; }
+  .kind.pri { background: var(--surface-2); border-color: transparent; color: var(--text-1); }
+  .kind.bj { background: var(--accent-soft); border-color: transparent; color: var(--accent); font-weight: 600; }
+  .total b { display: block; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+  .total small, .fact small { display: block; font-size: 11px; color: var(--text-3); }
+  .subs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .sub .l { display: flex; justify-content: space-between; gap: 4px; font-size: 11px; color: var(--text-3); white-space: nowrap; }
+  .sub .l b { color: var(--text-2); font-weight: 600; }
+  .bar { display: block; height: 3px; background: var(--bar); border-radius: 2px; margin-top: 5px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--bar-ink); border-radius: 2px; }
+  .sub.on .l, .sub.on .l b { color: var(--accent); }
+  .sub.on .bar i { background: var(--accent); }
+  .facts { display: contents; }
+  .fact { font-size: 14px; line-height: 1.4; }
+  .risk { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 9px; border-radius: 999px; white-space: nowrap; }
+  .risk.r0 { color: var(--good); background: var(--good-soft); }
+  .risk.r1 { color: var(--warn); background: var(--warn-soft); }
+  .risk.r2 { color: var(--bad); background: var(--bad-soft); }
+  .chev { width: 20px; height: 20px; color: var(--text-3); transition: transform .2s var(--ease); }
+  .row-main[aria-expanded="true"] .chev { transform: rotate(180deg); }
+
+  .detail-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr); gap: 48px; padding: 4px 0 28px 60px; }
+  .score-list { display: grid; gap: 12px; align-content: start; }
+  .score-list .cap, .detail-r .cap { font-size: 12px; color: var(--text-3); margin-bottom: 2px; }
+  .sr { display: grid; grid-template-columns: 112px minmax(0, 1fr) 32px; gap: 12px; align-items: center; font-size: 13px; color: var(--text-2); }
+  .sr em { font-style: normal; color: var(--text-3); font-size: 12px; margin-left: 4px; }
+  .sr b { text-align: right; color: var(--text-1); }
+  .sr .bar { height: 4px; margin: 0; }
+  .sr.on, .sr.on b, .sr.on em { color: var(--accent); }
+  .sr.on .bar i { background: var(--accent); }
+  .kv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 32px; margin: 0 0 18px; }
+  .kv dt { font-size: 12px; color: var(--text-3); }
+  .kv dd { margin: 2px 0 0; font-size: 14px; line-height: 1.55; }
+  .callout { font-size: 14px; border-left: 2px solid var(--accent); padding: 2px 0 2px 14px; margin: 0; }
+  .callout span { color: var(--text-3); font-size: 12px; margin-right: 8px; }
+  .empty { padding: 56px 0; text-align: center; color: var(--text-2); font-size: 14px; }
+
+  /* ---------- 矩阵视图 ---------- */
+  .tablebox { overflow-x: auto; margin-top: 8px; }
+  table { border-collapse: collapse; font-size: 13px; min-width: 100%; }
+  th, td { text-align: left; vertical-align: top; padding: 12px 14px; line-height: 1.55; border-bottom: 1px solid var(--line); }
+  thead th { min-width: 168px; font-weight: 600; vertical-align: bottom; background: var(--bg); font-size: 14px; }
+  thead th .r { display: block; font-size: 11px; color: var(--text-3); font-weight: 400; }
+  .stk { position: sticky; left: 0; z-index: 2; background: var(--bg); min-width: 128px; color: var(--text-2); font-weight: 400; box-shadow: 1px 0 0 var(--line); }
+  thead .stk { font-size: 12px; color: var(--text-3); }
+  tr.grp td { padding-top: 24px; font-size: 12px; color: var(--text-3); font-weight: 600; border-bottom: 1px solid var(--line-strong); white-space: nowrap; }
+  .sv { display: flex; align-items: baseline; gap: 6px; }
+  .sv b { font-size: 14px; }
+  .mk { font-size: 11px; }
+  td.best .sv b, td.best .mk { color: var(--accent); }
+  td.worst .sv b, td.worst .mk { color: var(--bad); }
+  td .bar { max-width: 120px; }
+  td.best .bar i { background: var(--accent); }
+  .hidden { display: none !important; }
+
+  /* ---------- 基准线（京津双城对比） ---------- */
+  .bench { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 56px; }
+  .bench .lead { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; padding-bottom: 14px; border-bottom: 1px solid var(--line-strong); }
+  .bench .lead b { font-size: 36px; letter-spacing: -0.03em; line-height: 1; }
+  .bench .lead span { font-size: 13px; color: var(--text-2); }
+  .bench dl { margin: 0; }
+  .bench .li { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .bench .li dt { color: var(--text-2); }
+  .bench .li dd { margin: 0; font-weight: 600; text-align: right; }
+  .bench p { font-size: 13px; color: var(--text-2); margin: 12px 0 0; }
+
+  .notes { font-size: 13px; color: var(--text-2); line-height: 1.8; padding: 28px 0 64px; border-top: 1px solid var(--line); margin-top: 16px; }
+  .notes b { color: var(--text-1); }
+  .notes ol { margin: 8px 0 0; padding-left: 20px; }
+  .notes .stamp { margin-top: 16px; color: var(--text-3); font-size: 12px; }
+
+  @media (max-width: 1080px) {
+    .row-main { grid-template-columns: 40px minmax(0, 1.6fr) 72px 104px 68px 124px 20px; }
+    .row-main .subs { display: none; }
+    .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tl-item:nth-child(3) { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+    .tl-item:nth-child(4) { border-top: 1px solid var(--line); }
+  }
+  @media (max-width: 760px) {
+    .wrap { padding: 0 16px; }
+    .hero { grid-template-columns: 1fr; gap: 28px; padding: 32px 0 20px; }
+    .hero-title-row { gap: 14px; }
+    .kid-avatar { width: 56px; height: 56px; }
+    .deadline .big { font-size: 40px; }
+    section { padding: 28px 0; }
+    .timeline, .paths { grid-template-columns: 1fr; }
+    .tl-item, .tl-item + .tl-item { padding: 16px 0; border-left: 0; }
+    .tl-item + .tl-item { border-top: 1px solid var(--line); }
+    .path, .path:nth-child(even) { padding: 20px 0 12px; border-left: 0; }
+    .path + .path { border-top: 1px solid var(--line); }
+    .toolbar { position: static; }
+    .tb-right { margin-left: 0; }
+    .weights { grid-template-columns: 1fr 1fr; }
+    .row-main {
+      grid-template-columns: 28px minmax(0, 1fr) auto;
+      grid-template-areas: "rank who total" ". facts facts";
+      gap: 10px 12px; padding: 16px 0;
+    }
+    .rank { grid-area: rank; padding-top: 2px; }
+    .who { grid-area: who; }
+    .total { grid-area: total; text-align: right; }
+    .facts { grid-area: facts; display: flex; flex-wrap: wrap; gap: 6px 16px; }
+    .fact { font-size: 13px; display: flex; align-items: baseline; gap: 6px; }
+    .fact small { display: inline; }
+    .chev { display: none; }
+    .detail-inner { grid-template-columns: 1fr; gap: 24px; padding: 0 0 24px 40px; }
+    .kv { gap: 12px 16px; }
+    .sr { grid-template-columns: 104px minmax(0, 1fr) 32px; }
+    .bench { grid-template-columns: 1fr; gap: 32px; }
+    .stk { min-width: 92px; }
+    thead th { min-width: 150px; }
+  }
+  @media (max-width: 420px) {
+    .detail-inner { padding-left: 0; }
+    .kv { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  }
+  @media print {
+    body { background: #fff; }
+    .toolbar, .top .ghost, .path .go { display: none; }
+    .collapse { grid-template-rows: 1fr; }
+    .tablebox { overflow: visible; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="doc-id">京津入学路径决策表 · 冲刺 985 / 211 · 2026 年 12 月版</div>
+    <button class="ghost" id="themeBtn" type="button" aria-label="切换日夜模式">夜间</button>
+  </header>
+
+  <div class="hero">
+    <div>
+      <div class="hero-title-row">
+        <img class="kid-avatar" src="./avatar.jpg" alt="小朋友头像" width="72" height="72">
+        <h1><span class="nw">2030 年 9 月入学，</span><span class="nw">京津十四条路径怎么选</span></h1>
+      </div>
+      <dl class="facts-line">
+        <div><dt>孩子</dt><dd>2024 年 3 月生 · 女 · 2030.9 入学</dd></div>
+        <div><dt>现有户籍</dt><dd>天津河西 · 景兴里（暂无京户）</dd></div>
+        <div><dt>北京资质与住房</dt><dd>已有《北京工作居住证》· 朝阳青年汇佳园自有房</dd></div>
+        <div><dt>天津通勤起点</dt><dd>南开融创奥城 23（6 号线水上公园东路站步行 5 分钟）</dd></div>
+      </dl>
+    </div>
+    <aside class="deadline" aria-label="关键时间节点">
+      <div class="k">天津和平落户截止 · 2027.8.31</div>
+      <div class="big num" id="daysLeft">—</div>
+      <div class="s">若选天津实验小学/和平各组须在此前拿证落户。</div>
+      <div class="s"><b>北京拿京户安全死线：2039.3 中考前</b>（高三报名 2041.11 为终极红线，但切忌高一才踏空）。</div>
+    </aside>
+  </div>
+
+  <section aria-labelledby="bjTimeTitle">
+    <div class="sec-head">
+      <div>
+        <div class="kicker">北京核心前提</div>
+        <h2 id="bjTimeTitle">什么时候必须拿到京户？四个节点一次看清</h2>
+      </div>
+      <div class="sec-note">孩子 2030 幼升小 → 2036 小升初 → 2039 中考 → 2042 高考</div>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-date num">2030.05</div>
+        <div class="tl-stage">幼升小信息采集</div>
+        <span class="tl-badge ok">已打通 · 视同京籍</span>
+        <p class="tl-desc">已有《北京工作居住证》（须办孩子随往）属“九类人”，叠加青年汇佳园自有房<b>按京籍同等顺位入学</b>，免非京籍四证联审与边缘统筹风险。</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date num">2036.05</div>
+        <div class="tl-stage">小升初派位</div>
+        <span class="tl-badge warn">回津黄金分流点</span>
+        <p class="tl-desc">可顺畅在朝阳读初中。但若届时评估 3 年内难拿正式京户，建议<b>此时回天津读初中</b>——既可参与河西/民办摇号，又能拿天津区属高中指标生（须同校连读满 3 年）。</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date num">2039.03</div>
+        <div class="tl-stage">北京中考报名</div>
+        <span class="tl-badge crit">中考已通 · 勿赌高中</span>
+        <p class="tl-desc">凭有效工作居住证<b>可正常考北京普高</b>（北中/八十/人朝等）；但若无明确把握在 2041.11 前落正式京户，<b>切忌进京高中</b>，应于 2038.12 前报天津回流中考。</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date num">2041.11</div>
+        <div class="tl-stage">北京高考报名</div>
+        <span class="tl-badge crit">终极政策红线</span>
+        <p class="tl-desc">普通高考本科统考<b>仅限正式京籍</b>，工作居住证无效（仅能报高职专科）。若高三前未落京户，又因无天津 3 年高中学籍无法回津高考，将两头踏空。</p>
+      </div>
+    </div>
+    <p class="tl-alert"><b>防双锁铁律（工居证家庭最易踩坑）：</b>有工作居住证虽能顺畅读北京重点高中，但天津高考严格要求「3 年高中学籍 + 实际就读」（最后补救窗口仅限高一上学期末 <b>2039.12–2040.1</b> 锁区安置考）。务必持续维护工居证有效（孩子随往、社保个税合同三一致），且<b>仅在确认 2041.11 前稳拿正式京户时才留京读高中</b>。</p>
+  </section>
+
+  <section aria-labelledby="pathsTitle">
+    <div class="sec-head">
+      <div>
+        <div class="kicker">先看结论</div>
+        <h2 id="pathsTitle">结合北京工作与自有房，四条主线最清晰</h2>
+      </div>
+    </div>
+    <div class="paths">
+      <article class="path">
+        <div class="idx"><span>路径一 · 强烈推荐</span><span>工居证 + 天津双保险</span></div>
+        <h3>北京小学（青年汇佳园）→ 2036/2039 抉择</h3>
+        <div class="cond">视同京籍就近读，边等正式京户边留天津退路</div>
+        <div class="fig"><b class="num">0 元</b><span>前期新增支出</span></div>
+        <ul><li>凭现有工作居住证 + 自有房按京籍顺位入学，免 6 年双城奔波</li><li>2039.3 前稳拿正式京户即留京冲八十/北中；否则 2036 小升初（最晚 2038.12 中考）回津</li></ul>
+        <button class="go" type="button" data-target="北京朝阳双轨（在京小学+回津）">在对比中展开 →</button>
+      </article>
+      <article class="path">
+        <div class="idx"><span>路径二 · 留京主线</span><span>小初高已通 · 须落京户高考</span></div>
+        <h3>北京朝阳自有房公办 / 头部民办</h3>
+        <div class="cond">全家长期留京，工作居住证已打通小初与中考</div>
+        <div class="fig"><b class="num">0–80 万</b><span>公办 0 元 / 人朝分约 80 万</span></div>
+        <ul><li>青年汇佳园步行 600–1000m 覆盖润丰、芳草地甘露园等校，九类人顺位稳妥</li><li>须在 2041.11 前落正式京户参加北京高考（211 率 15–16% 略高于天津）</li></ul>
+        <button class="go" type="button" data-filter="北京">只看北京路径 →</button>
+      </article>
+      <article class="path">
+        <div class="idx"><span>路径三 · 天津顶配</span><span>2027.8.31 前拿证</span></div>
+        <h3>天津市实验小学（和平二片）</h3>
+        <div class="cond">彻底放弃京户博弈，锁定天津公办最强确定性</div>
+        <div class="fig"><b class="num">66–95 万</b><span>9 年净损</span></div>
+        <ul><li>2027.8.31 前拿证落户，总价控制在 150 万以内</li><li>和平区市五所率 14–15%，单校区+泳池大操场，硬件与实力双天花板</li></ul>
+        <button class="go" type="button" data-target="天津市实验小学">在对比中展开 →</button>
+      </article>
+      <article class="path">
+        <div class="idx"><span>路径四 · 天津零房险</span><span>现有河西户籍</span></div>
+        <h3>海河博爱 / 华星 / 翔宇 + 东楼兜底</h3>
+        <div class="cond">回津但不买学区房，把资金直接投入教育</div>
+        <div class="fig"><b class="num">0–42 万</b><span>摇中民办 33–42 万 / 东楼 0 元</span></div>
+        <ul><li>用现有河西景兴里户籍报名民办九年一贯摇号，没中回东楼小学</li><li>不担房价下跌风险，2036 小升初还可再摇一次民办</li></ul>
+        <button class="go" type="button" data-filter="zero">只看 0 元买房路径 →</button>
+      </article>
+    </div>
+    <p class="combo"><b>核心判断：</b>京津 985 录取率几乎持平（约 5–6%），真正拉开差距的是<b>家庭陪伴成本、房产风险与京户确定性</b>。除非已决定 2027.8.31 前买和平实验小学，否则完全不必急于在 2030 年前放弃北京自有房与陪伴。</p>
+  </section>
+
+  <section aria-labelledby="cmpTitle" id="compare">
+    <div class="sec-head">
+      <div>
+        <div class="kicker">逐项对比</div>
+        <h2 id="cmpTitle">京津十四条路径 · 同维度综合排序</h2>
+      </div>
+      <div class="sec-note" id="formula"></div>
+    </div>
+
+    <div class="toolbar">
+      <div class="seg" role="group" aria-label="筛选" id="filters"></div>
+      <label class="ctl">排序
+        <span class="sel-wrap">
+          <span id="sortLabel">综合得分</span>
+          <select id="sort" aria-label="排序维度">
+            <option value="total">综合得分</option>
+            <option value="power">学校实力</option>
+            <option value="cost">成本风控</option>
+            <option value="commute">通勤</option>
+            <option value="certainty">入学确定性</option>
+          </select>
+        </span>
+      </label>
+      <div class="tb-right">
+        <button class="ghost" id="wBtn" type="button" aria-expanded="false" aria-controls="wPanel">调整权重</button>
+        <div class="seg" role="group" aria-label="视图" id="views">
+          <button type="button" data-view="list">列表</button>
+          <button type="button" data-view="matrix">矩阵</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="collapse" id="wPanel"><div inert id="wInner">
+      <div class="weights" id="weights"></div>
+    </div></div>
+
+    <div id="listView"></div>
+    <div class="tablebox hidden" id="matrixView"><table id="matrix"></table></div>
+  </section>
+
+  <section aria-labelledby="benchTitle">
+    <div class="sec-head">
+      <div>
+        <div class="kicker">京津双城参照系</div>
+        <h2 id="benchTitle">中高考与 985 / 211 升学基准对比（2025）</h2>
+      </div>
+    </div>
+    <div class="bench">
+      <div>
+        <div class="kicker">北京高考 · 报名约 7.89 万（实考约 6.5 万+）</div>
+        <div class="lead"><b class="num">5.3–5.4%</b><span>985 录取率 · 211 约 15–16%</span></div>
+        <dl>
+          <div class="li"><dt>本科录取率</dt><dd class="num">约 82%（53,994 人过线）</dd></div>
+          <div class="li"><dt>特招线（一本）率</dt><dd class="num">约 49.6%（32,440 人过线）</dd></div>
+          <div class="li"><dt>2025 本科线 / 特招线</dt><dd class="num">430 分 / 519 分</dd></div>
+          <div class="li"><dt>朝阳头部中考线（满分 510）</dt><dd class="num">北中 488 · 八十 482 · 人朝 477 · 朝外 474</dd></div>
+        </dl>
+        <p>北京 211 与本科率略高于天津，但顶尖 985 仍向海淀/西城集中；朝阳近年借北京中学、八十中、人朝快速崛起，2025 新中考后普高扩招明显。</p>
+      </div>
+      <div>
+        <div class="kicker">天津高考 · 考生约 7.1–7.4 万</div>
+        <div class="lead"><b class="num">5–6%</b><span>985 录取率 · 211 约 12.5–13%</span></div>
+        <dl>
+          <div class="li"><dt>本科录取率</dt><dd class="num">约 70%（全市前 3,800–4,500 进 985）</dd></div>
+          <div class="li"><dt>2025 本科线 / 特招线</dt><dd class="num">476 分 / 562 分</dd></div>
+          <div class="li"><dt>市五所统招线（满分 800）</dt><dd class="num">一中 768.9 · 南开 766.09 · 耀华 762.8</dd></div>
+          <div class="li"><dt>新华 / 实验统招线</dt><dd class="num">758.25 / 755.15（市五所特控率 95–99%）</dd></div>
+        </dl>
+        <p>市五所合计年招约 3,100–3,300 人；区属优质高中 50% 名额做指标生（最高降 20 分，须同校初中连读满 3 年，市五所不参与）。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="notes">
+    <b>数据与政策说明</b>
+    <ol>
+      <li>北京朝阳区幼升小/小升初实行“单校+多校划片”，青年汇佳园（朝阳北路 106 号）具体对应学校每年可能微调，2030 年报名前须登录「朝阳区住宅区对应入学服务片查询系统」核实；已有《北京工作居住证》须确保在有效期内、已办理孩子随往且社保/个税/合同单位一致。</li>
+      <li>北京普通高考统考仅限正式京籍，《北京市工作居住证》仅解决义务教育顺位与中考普高资格，不解决高考资格；天津普通高考须满足“3 年高中学籍 + 实际就读”。</li>
+      <li>京津民办校均禁止公开单校升学率，表中带 * 的升学表现为一模高分段与公开口碑梯队判断；各区普高率、头部率来自 2024–2025 年公开汇总估算。</li>
+      <li>房价与净损按“温和阴跌 → 学区溢价清零”情景推算；通勤项对北京路径按青年汇佳园出发计、天津路径按融创奥城 23 出发计（含是否需要双城分居因素）。</li>
+    </ol>
+    <div class="stamp">生成于 2026 年 12 月 · 2030 年报名前请以北京市朝阳区教委与天津市各区教育局当年招生简章为准</div>
+  </footer>
+</div>
+
+<script>
+const D = [
+  {name:"北京朝阳自有房公办（青年汇佳园）", city:"北京", tag:"公立", area:"北京朝阳 · 朝青九类人顺位", zero:true,
+   gate:"<b>已有工作居住证+自有房</b> · 0元买房<br>小初/中考已通；<b>留京高考须2041.11前落正式京户</b>", total:8.75, power:7.4, cost:10.0, commute:9.8, certainty:7.0,
+   net:"0", risk:"无", dist:"0.6–1.2km<br>（润丰约600m/芳草地甘露园约800m）", time:"步行8–15分<br>父母零双城通勤",
+   xsc:"朝阳按学籍/房产多校划片<br>（面向北中/八十/陈经纶集团）", pg:"~70%+", s5:"朝阳头部 ~10–12%<br>（北中488/八十482）", base:"陈经纶 / 工大附 / 贸大附 / 清朝",
+   hw:"周边润丰/北中集团硬件较新；具体以当年划片为准", note:"工居证已打通幼升小与中考，但务必保持续签有效且孩子随往；2039.3前须确认能否落正式京户再决定是否留京读高中", pos:"工居证+自有房 · 0成本首选"},
+  {name:"北京朝阳双轨（在京小学+回津）", city:"北京", tag:"双城", area:"朝阳九类人小学 → 河西回津", zero:true,
+   gate:"<b>不依赖正式京户</b> · 工居证+自有房 <b>0元买房</b><br>2036小升初（最晚2038.12中考）回津", total:8.73, power:7.5, cost:9.8, commute:8.6, certainty:9.5,
+   net:"0–10万", risk:"无", dist:"小学0.6–1.2km<br>初中后回天津河西", time:"小学步行10分<br>零前期双城奔波",
+   xsc:"2036回津河西一片摇号<br>或摇海河博爱/华星/翔宇", pg:"回津河西 ~80%", s5:"河西市五所 7–8%", base:"四中 / 海河 / 四十二中（读满3年享指标生）",
+   hw:"小学享父母北京陪伴，初中无缝衔接天津考纲", note:"进退自如：2039前稳拿京户直接留京；拿不到切忌凭工居证赌京高中，按时回津保3年高中学籍", pos:"有工居证最稳进退双保险"},
+  {name:"上海道小学", city:"天津", tag:"公立", area:"天津河西一片", zero:false,
+   gate:"免3年限制<br>2029年底买约86–93万", total:8.52, power:8.2, cost:9.2, commute:7.4, certainty:9.5,
+   net:"14–20万", risk:"低", dist:"6–6.5km", time:"自驾20–25分<br>地铁35–40分",
+   xsc:"河西一片摇号<br>（新华 / 海河）", pg:"~80%", s5:"7–8%", base:"四中 / 海河 / 四十二中",
+   hw:"泳馆+篮球馆；多校区", note:"您已有河西一片户口，买它只升级小学，初中没有变化", pos:"抗跌性最强的天津公办"},
+  {name:"海河博爱学校", city:"天津", tag:"私立", area:"天津河西 · 九年一贯", zero:true,
+   gate:"用现有河西户籍<br><b>0元买房</b>", total:8.36, power:8.2, cost:8.8, commute:8.8, certainty:6.5,
+   net:"约33万学费", risk:"无", dist:"小学4.5–5.5km<br>初中就在奥城旁", time:"小学约18分<br>初中5–10分",
+   xsc:"九年一贯<br>直升本校初中", pg:"高于区均*", s5:"未公开*<br>一模区前列", base:"河西指标生<br>四中 / 海河",
+   hw:"标准操场；海河中学团队", note:"需摇号，热度中等；在天津读需解决父母双城陪伴", pos:"天津私立综合第一"},
+  {name:"五马路小学", city:"天津", tag:"公立", area:"天津南开北片", zero:false,
+   gate:"免3年限制<br>2029年底买约109–119万", total:8.32, power:7.6, cost:8.2, commute:9.2, certainty:9.5,
+   net:"30–41万", risk:"中", dist:"4.5–5km", time:"电驴/自驾15–20分<br>地铁约25分",
+   xsc:"南开北片摇号<br>（南开中学）", pg:"~77%", s5:"8–9%", base:"天津中学 / 南大附中 / 天大附中",
+   hw:"多校区，教学设备新", note:"北片初中强弱差距大，兜底一般", pos:"不进和平时的天津公办首选"},
+  {name:"天津市实验小学", city:"天津", tag:"公立", area:"天津和平二片", zero:false,
+   gate:"<b>2027.8.31前</b>拿证落户<br>约145万", total:8.26, power:9.8, cost:6.5, commute:8.0, certainty:9.5,
+   net:"66–95万", risk:"高", dist:"约6km", time:"电驴18–20分<br>地铁32–36分",
+   xsc:"和平二片摇号<br>（天津一中）", pg:"85%+", s5:"14–15%", base:"二十中 / 汇文 / 五十五中 / 二南开",
+   hw:"<b>单校区+大操场+泳池</b>；市教委直属", note:"落户窗口只剩约 8 个月；不依赖京户，但需权衡北京工作双城成本", pos:"天津公办实力天花板"},
+  {name:"东楼小学（现有）", city:"天津", tag:"公立", area:"天津河西一片", zero:true,
+   gate:"现有景兴里户口<br><b>0元新增</b>", total:8.22, power:6.5, cost:10, commute:7.2, certainty:10,
+   net:"0", risk:"无", dist:"5.5–6.5km", time:"自驾25–30分<br>地铁约35分",
+   xsc:"河西一片摇号<br>（新华 / 海河）", pg:"~80%", s5:"7–8%", base:"四中 / 海河 / 四十二中",
+   hw:"游泳特色课", note:"省下的65–95万可以全部投到教育上", pos:"天津零风险兜底"},
+  {name:"南开日新学校", city:"天津", tag:"私立", area:"天津南开 · 九年一贯", zero:false,
+   gate:"免3年限制<br>2029年底买南开低价房70–85万", total:8.15, power:8.3, cost:7.8, commute:9.8, certainty:5.5,
+   net:"37–55万<br>（学费+房损）", risk:"低", dist:"2–3km", time:"电驴/自驾10–15分<br>地铁1站",
+   xsc:"九年一贯<br>直升本校初中", pg:"高于区均*", s5:"未公开*<br>高分段强", base:"南开指标生",
+   hw:"南开大学背景", note:"要先落户南开再摇号", pos:"天津离奥城最近"},
+  {name:"华星学校", city:"天津", tag:"私立", area:"天津河西 · 九年一贯", zero:true,
+   gate:"用现有河西户籍<br><b>0元买房</b>", total:8.13, power:8.3, cost:8.5, commute:8.0, certainty:6.5,
+   net:"约38–40万学费", risk:"无", dist:"4.5–5.5km", time:"电驴/自驾18–22分<br>地铁约35分",
+   xsc:"九年一贯<br>直升本校初中", pg:"高于区均*", s5:"未公开*<br>一模民办第一梯队", base:"河西指标生",
+   hw:"双语智慧校园；操场偏小", note:"需摇号，有过冷门年份", pos:"天津稳健的 0 买房选择"},
+  {name:"河西区南开翔宇", city:"天津", tag:"私立", area:"天津河西 · 原梅江翔宇", zero:true,
+   gate:"用现有河西户籍<br><b>0元买房</b>", total:7.94, power:9.1, cost:8.4, commute:7.3, certainty:3.5,
+   net:"约35–42万学费", risk:"无", dist:"6–7km", time:"自驾20–25分<br>地铁35–40分",
+   xsc:"南开系贯通培养", pg:"很高*", s5:"未公开*<br>河西民办第一", base:"河西指标生",
+   hw:"大草坪操场", note:"中签率最低，摇中的话实际排第 1", pos:"天津上限最高的私立"},
+  {name:"中心 / 新华南路 / 耀华", city:"天津", tag:"公立", area:"天津和平控损组", zero:false,
+   gate:"2027.8.31前<br>130–140万", total:7.70, power:8.0, cost:7.0, commute:7.8, certainty:9.5,
+   net:"57–88万", risk:"高", dist:"5–7km", time:"25–35分",
+   xsc:"和平一 / 二 / 三片摇号", pg:"85%+", s5:"14–15%", base:"二十中 / 汇文 / 二南开",
+   hw:"多校区；操场小", note:"只比实验少亏6–16万，硬件差一截", pos:"天津实验小学的备选"},
+  {name:"北京朝阳头部民办（人朝分等）", city:"北京", tag:"私立", area:"北京朝阳 · 十二年一贯", zero:true,
+   gate:"<b>已有工作居住证</b>免四证摇号 · <b>0元买房</b><br><b>留京高考须2041.11前落正式京户</b>", total:7.40, power:9.2, cost:5.8, commute:8.0, certainty:5.5,
+   net:"约80万学费<br>（约8.8万/年）", risk:"无", dist:"约8–10km", time:"自驾/校车25–35分",
+   xsc:"一贯制直升本校初中<br>（中考朝阳第一梯队）", pg:"很高*", s5:"未公开*<br>中考朝阳前列", base:"本校高中部 / 朝阳示范高中",
+   hw:"人大附系师资与管理；校园设施完善", note:"学费高且需摇号；若无京户，高中仍受北京高考限制，需提前评估落户或转国际", pos:"留京且预算充足的实力民办"},
+  {name:"西康路 / 岳阳道 / 昆明路", city:"天津", tag:"公立", area:"天津和平高溢价组", zero:false,
+   gate:"2027.8.31前<br>195–210万", total:7.05, power:8.5, cost:4.2, commute:8.3, certainty:9.5,
+   net:"92–168万", risk:"极高", dist:"4.5–6.5km", time:"15–30分",
+   xsc:"和平二 / 三片摇号", pg:"85%+", s5:"14–15%", base:"二十中 / 一中池",
+   hw:"多校区；操场小", note:"升学和实验同一个池子，却要多亏 55–73 万", pos:"房价下跌时不推荐"},
+  {name:"海淀 / 西城学区（需先落京户）", city:"北京", tag:"公立", area:"北京海淀 / 西城", zero:false,
+   gate:"<b>须先拿京户</b> + 置换学区房（500–800万+）<br>2030幼升小或2036小升初前落户", total:6.23, power:10.0, cost:3.5, commute:5.5, certainty:4.0,
+   net:"150–300万+<br>（税费+学区溢价回撤）", risk:"极高", dist:"15–22km<br>（需搬迁或租住）", time:"搬迁后10–20分<br>否则跨城50分+",
+   xsc:"海淀/西城多校划片<br>（面向六小强/西城头部）", pg:"85%+", s5:"全市顶尖 985 集中地", base:"海淀/西城示范性高中",
+   hw:"顶配师资与竞赛生态，内卷度全国最高", note:"前提是先解决京户且资金极充裕；多校划片已无100%单校锁死，性价比偏低", pos:"已拿京户 + 高预算顶配"},
+];
+
+const DIMS = [
+  {k:'power', l:'学校实力', s:'实力'},
+  {k:'cost', l:'成本风控', s:'成本'},
+  {k:'commute', l:'通勤', s:'通勤'},
+  {k:'certainty', l:'入学确定性', s:'确定性'},
+];
+const DEFAULT_W = {power:35, cost:35, commute:20, certainty:10};
+const FILTERS = [['all','全部'], ['北京','北京'], ['天津','天津'], ['zero','0 元买房'], ['私立','私立']];
+const RISK = {'无':'r0', '低':'r0', '中':'r1', '高':'r2', '极高':'r2'};
+
+let W = {...DEFAULT_W};
+const S = {filter:'all', sort:'total', view:'list', open:new Set()};
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const $ = id => document.getElementById(id);
+const isDefaultW = () => DIMS.every(x => W[x.k] === DEFAULT_W[x.k]);
+const wSum = () => DIMS.reduce((a, x) => a + W[x.k], 0) || 1;
+const pct = k => Math.round(W[k] / wSum() * 100);
+const total = d => isDefaultW() ? d.total : DIMS.reduce((a, x) => a + d[x.k] * W[x.k], 0) / wSum();
+const val = (d, k) => k === 'total' ? total(d) : d[k];
+const first = s => String(s).split('<br>')[0];
+const kindTag = d => `<span class="kind ${d.city === '北京' ? 'bj' : ''}">${d.city}</span><span class="kind ${d.tag === '私立' ? 'pri' : ''}">${d.tag}</span>`;
+
+function listData() {
+  const list = D.filter(d => {
+    if (S.filter === 'all') return true;
+    if (S.filter === 'zero') return d.zero;
+    if (S.filter === '北京' || S.filter === '天津') return d.city === S.filter;
+    return d.tag === S.filter;
+  });
+  return list.sort((a, b) => val(b, S.sort) - val(a, S.sort) || total(b) - total(a));
+}
+
+function renderFilters() {
+  $('filters').innerHTML = FILTERS.map(([k, l]) =>
+    `<button type="button" data-k="${k}" aria-pressed="${S.filter === k}">${l}</button>`).join('');
+}
+
+function renderFormula() {
+  const parts = DIMS.map(x => `${x.s} <span class="num">${pct(x.k)}%</span>`).join(' + ');
+  $('formula').innerHTML = `综合分 = ${parts}${isDefaultW() ? '' : ' · <b>已按你的偏好重新加权</b>'}`;
+  $('wBtn').innerHTML = '调整权重' + (isDefaultW() ? '' : '<span class="dot" aria-hidden="true"></span>');
+}
+
+function renderWeights() {
+  $('weights').innerHTML = DIMS.map(x => `
+    <div class="w">
+      <label for="w-${x.k}">${x.l}<b class="num" id="wl-${x.k}">${pct(x.k)}%</b></label>
+      <input type="range" id="w-${x.k}" data-k="${x.k}" min="0" max="60" step="5" value="${W[x.k]}">
+    </div>`).join('') +
+    `<button class="ghost" type="button" id="wReset">恢复默认</button>
+     <p class="w-tip">拖动滑块表达你更看重什么，综合分与排序实时更新；单项评分保持不变。</p>`;
+}
+
+function kv(label, v) { return `<div><dt>${label}</dt><dd>${v}</dd></div>`; }
+
+function renderList(list) {
+  const box = $('listView');
+  if (!list.length) { box.innerHTML = '<div class="empty">当前筛选下没有路径，切回「全部」看看。</div>'; return; }
+  const base = (!isDefaultW() && S.sort === 'total') ? list.slice().sort((a, b) => b.total - a.total) : null;
+  box.innerHTML = list.map((d, i) => {
+    const id = D.indexOf(d);
+    const open = S.open.has(id);
+    let delta = '';
+    if (base) {
+      const diff = base.indexOf(d) - i;
+      if (diff > 0) delta = `<span class="delta up">↑${diff}</span>`;
+      else if (diff < 0) delta = `<span class="delta down">↓${-diff}</span>`;
+    }
+    const subs = DIMS.map(x => `<span class="sub ${S.sort === x.k ? 'on' : ''}"><span class="l">${x.s}<b class="num">${d[x.k].toFixed(1)}</b></span><span class="bar"><i style="width:${d[x.k] * 10}%"></i></span></span>`).join('');
+    const scores = DIMS.map(x => `<div class="sr ${S.sort === x.k ? 'on' : ''}"><span>${x.l}<em class="num">${pct(x.k)}%</em></span><span class="bar"><i style="width:${d[x.k] * 10}%"></i></span><b class="num">${d[x.k].toFixed(1)}</b></div>`).join('');
+    return `<article class="row">
+      <button class="row-main" type="button" data-id="${id}" aria-expanded="${open}" aria-controls="dt-${id}">
+        <span class="rank num">${String(i + 1).padStart(2, '0')}${delta}</span>
+        <span class="who"><span class="nm">${d.name}</span><span class="meta">${kindTag(d)}<span>${d.area} · ${d.pos}</span></span></span>
+        <span class="total"><b class="num">${total(d).toFixed(2)}</b><small>综合</small></span>
+        <span class="subs">${subs}</span>
+        <span class="facts">
+          <span class="fact"><small>9 年纯成本</small><span class="num">${first(d.net)}</span></span>
+          <span class="fact"><small>房价风险</small><span class="risk ${RISK[d.risk]}">${d.risk}</span></span>
+          <span class="fact"><small>单程</small><span>${first(d.time)}</span></span>
+        </span>
+        <svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      </button>
+      <div class="collapse ${open ? 'open' : ''}" id="dt-${id}"><div ${open ? '' : 'inert'}>
+        <div class="detail-inner">
+          <div class="score-list"><div class="cap">单项评分（0–10）</div>${scores}</div>
+          <div class="detail-r">
+            <dl class="kv">
+              ${kv('户籍 / 买房 / 京户要求', d.gate)}${kv('9 年纯成本', d.net)}
+              ${kv('距离', d.dist)}${kv('单程时间', d.time)}
+              ${kv('小升初', d.xsc)}${kv('托底高中', d.base)}
+              ${kv('所在区普高率', d.pg)}${kv('所在区头部/市五所率', d.s5)}
+              ${kv('硬件', d.hw)}
+            </dl>
+            <p class="callout"><span>注意</span>${d.note}</p>
+          </div>
+        </div>
+      </div></div>
+    </article>`;
+  }).join('');
+}
+
+function renderMatrix(list) {
+  const rows = [
+    {g:'基本信息'},
+    {l:'城市 / 类型', r:d => `${kindTag(d)} ${d.area}`},
+    {l:'户籍 / 买房 / 京户要求', r:d => d.gate},
+    {g:'评分（0–10）'},
+    {l:'综合得分', k:'total'},
+    ...DIMS.map(x => ({l:`${x.l} ${pct(x.k)}%`, k:x.k})),
+    {g:'成本'},
+    {l:'9 年纯成本', r:d => `<b>${d.net}</b>`},
+    {l:'房价下跌风险', r:d => `<span class="risk ${RISK[d.risk]}">${d.risk}</span>`},
+    {g:'通勤（京：青年汇佳园 / 津：奥城 23）'},
+    {l:'距离', r:d => d.dist},
+    {l:'单程时间', r:d => d.time},
+    {g:'升学'},
+    {l:'小升初', r:d => d.xsc},
+    {l:'所在区普高率', r:d => d.pg},
+    {l:'所在区头部 / 市五所率', r:d => `<b>${d.s5}</b>`},
+    {l:'托底高中', r:d => d.base},
+    {g:'其他'},
+    {l:'硬件', r:d => d.hw},
+    {l:'注意事项', r:d => d.note},
+    {l:'一句话定位', r:d => `<b>${d.pos}</b>`},
+  ];
+  let h = '<thead><tr><th class="stk" scope="col">维度</th>';
+  list.forEach((d, i) => { h += `<th scope="col"><span class="r num">${String(i + 1).padStart(2, '0')}</span>${d.name}</th>`; });
+  h += '</tr></thead><tbody>';
+  rows.forEach(r => {
+    if (r.g) { h += `<tr class="grp"><td class="stk">${r.g}</td><td colspan="${list.length}"></td></tr>`; return; }
+    let best = null, worst = null;
+    if (r.k && list.length > 1) {
+      const vals = list.map(d => val(d, r.k));
+      best = Math.max(...vals); worst = Math.min(...vals);
+      if (best === worst) best = worst = null;
+    }
+    h += `<tr><th class="stk" scope="row">${r.l}</th>`;
+    list.forEach(d => {
+      if (r.k) {
+        const v = val(d, r.k);
+        const cls = v === best ? 'best' : v === worst ? 'worst' : '';
+        const mk = cls === 'best' ? '<span class="mk">最优</span>' : cls === 'worst' ? '<span class="mk">最低</span>' : '';
+        h += `<td class="${cls}"><div class="sv"><b class="num">${v.toFixed(r.k === 'total' ? 2 : 1)}</b>${mk}</div><span class="bar"><i style="width:${v * 10}%"></i></span></td>`;
+      } else {
+        h += `<td>${r.r(d)}</td>`;
+      }
+    });
+    h += '</tr>';
+  });
+  $('matrix').innerHTML = h + '</tbody>';
+}
+
+function render() {
+  const list = listData();
+  renderFilters();
+  renderFormula();
+  $('listView').classList.toggle('hidden', S.view !== 'list');
+  $('matrixView').classList.toggle('hidden', S.view !== 'matrix');
+  $('views').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === S.view));
+  if (S.view === 'list') renderList(list); else renderMatrix(list);
+}
+
+/* ---------- 事件 ---------- */
+$('filters').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  S.filter = b.dataset.k; render();
+});
+$('sort').addEventListener('change', e => {
+  S.sort = e.target.value;
+  $('sortLabel').textContent = e.target.options[e.target.selectedIndex].text;
+  render();
+});
+$('views').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  S.view = b.dataset.view;
+  if (S.view === 'matrix') $('matrixView').scrollLeft = 0;
+  render();
+});
+
+$('listView').addEventListener('click', e => {
+  const b = e.target.closest('.row-main'); if (!b) return;
+  const id = Number(b.dataset.id);
+  const open = !S.open.has(id);
+  open ? S.open.add(id) : S.open.delete(id);
+  b.setAttribute('aria-expanded', open);
+  const panel = $('dt-' + id);
+  panel.classList.toggle('open', open);
+  panel.firstElementChild.inert = !open;
+});
+
+$('wBtn').addEventListener('click', () => {
+  const open = $('wBtn').getAttribute('aria-expanded') !== 'true';
+  $('wBtn').setAttribute('aria-expanded', open);
+  $('wPanel').classList.toggle('open', open);
+  $('wInner').inert = !open;
+});
+$('weights').addEventListener('input', e => {
+  if (!e.target.dataset.k) return;
+  W[e.target.dataset.k] = Number(e.target.value);
+  DIMS.forEach(x => { $('wl-' + x.k).textContent = pct(x.k) + '%'; });
+  render();
+});
+$('weights').addEventListener('click', e => {
+  if (e.target.id !== 'wReset') return;
+  W = {...DEFAULT_W}; renderWeights(); render();
+});
+
+document.querySelectorAll('.path .go').forEach(b => b.addEventListener('click', () => {
+  S.view = 'list';
+  if (b.dataset.filter) {
+    S.filter = b.dataset.filter; render();
+    $('compare').scrollIntoView({behavior: reduced ? 'auto' : 'smooth'});
+    return;
+  }
+  const id = D.findIndex(d => d.name === b.dataset.target);
+  if (id < 0) return;
+  S.filter = 'all'; S.open.add(id); render();
+  const row = document.querySelector(`.row-main[data-id="${id}"]`);
+  if (row) { row.scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block: 'center'}); row.focus({preventScroll: true}); }
+}));
+
+function syncThemeBtn() { $('themeBtn').textContent = document.documentElement.dataset.theme === 'dark' ? '日间' : '夜间'; }
+$('themeBtn').addEventListener('click', () => {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem('tj-school-theme', next); } catch (e) {}
+  syncThemeBtn();
+});
+
+(function deadline() {
+  const days = Math.ceil((new Date('2027-08-31T23:59:59+08:00') - Date.now()) / 864e5);
+  $('daysLeft').innerHTML = days > 0 ? `${days}<small>天</small>` : '已截止';
+})();
+
+syncThemeBtn();
+renderWeights();
+render();
+</script>
+</body>
+</html>
